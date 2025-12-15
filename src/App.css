@@ -1,0 +1,548 @@
+/* ----------------------------------------------------
+   FUENTE PERSONALIZADA
+---------------------------------------------------- */
+@font-face {
+  font-family: "riffic";
+  src: url("/fonts/riffic-webfont.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden !important;
+}
+.page-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden !important;
+}
+
+/* ----------------------------------------------------
+   DESACTIVAR HIGHLIGHT DE TOQUE / FOCUS MOBILE
+---------------------------------------------------- */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  outline: none;
+}
+
+button:focus,
+a:focus {
+  outline: none;
+}
+
+/* ----------------------------------------------------
+   SECCIONES GENERALES
+---------------------------------------------------- */
+.section {
+  width: 100%;
+  position: relative;
+  text-align: center;
+  display: block;
+}
+
+
+/* ----------------------------------------------------
+   STACK PARA SUPERPONER PNGs
+---------------------------------------------------- */
+.img-stack {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  display: block;
+}
+
+
+.img-stack .img-base {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+
+.img-stack .img-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+  pointer-events: none;
+}
+
+
+/* ----------------------------------------------------
+   FECHA — Ajuste perfecto bajo contador
+---------------------------------------------------- */
+.fecha-section {
+  margin-top: -40px;
+  text-align: center;
+}
+
+
+.fecha-section .btn {
+  margin-top: 25px;
+}
+
+
+/* ----------------------------------------------------
+   BOTÓN DE MÚSICA (FIJO)
+---------------------------------------------------- */
+
+
+/* 📱 Móvil y tablet */
+.music-btn {
+  position: fixed;
+  top: 15px;
+  right: 4px;  
+  z-index: 999;
+  background: #A7D8F5;
+  border-radius: 50%;
+  border: 3px solid white;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  animation: float 3s ease-in-out infinite;
+  padding: 0;
+}
+
+
+.music-btn img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+
+/* 🖥️ PC — portada centrada de 650px */
+@media (min-width: 1200px) {
+  .music-btn {
+    right: calc((100vw - 650px) / 2 + 18px);
+    top: 18px;
+    left: auto;
+  }
+}
+
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+  100% { transform: translateY(0px); }
+}
+
+
+.music-btn:active {
+  transform: scale(0.87);
+}
+
+
+/* ----------------------------------------------------
+   BOTONES GENERALES
+---------------------------------------------------- */
+.btn {
+  display: inline-block;
+  background: #4A78B8;
+  color: #fff;
+  font-family: "riffic";
+  text-decoration: none;
+  padding: 14px 40px;
+  border-radius: 22px;
+  font-size: 26px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.3s ease;
+  box-shadow: 0 4px 12px rgba(74, 120, 184, 0.45);
+}
+
+
+
+.btn:active {
+  transform: scale(0.88);
+  opacity: 0.8;
+}
+.btn-mapa:active,
+.btn-whatsapp:active {
+  transform: translateX(-50%) scale(0.88);
+}
+
+
+
+/* ----------------------------------------------------
+   BOTONES SOBRE IMÁGENES
+---------------------------------------------------- */
+.btn-mapa,
+.btn-whatsapp {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+
+/* Ajustes individuales */
+.btn-mapa {
+  top: 78%;
+}
+
+
+.btn-whatsapp {
+  top: 64%;    /* 🔥 ACTUALIZADO — antes 55% */
+}
+
+
+/* ----------------------------------------------------
+   RESPONSIVE (CELULAR)
+---------------------------------------------------- */
+@media (max-width: 768px) {
+  .music-btn img {
+    width: 40px;
+  }
+
+
+  .btn {
+    font-size: 20px;
+    padding: 12px 26px;
+  }
+
+
+  .contador p {
+    font-size: 30px;
+  }
+
+
+  .btn-mapa {
+    top: 79%;
+  }
+
+
+  .btn-whatsapp {
+    top: 63%;   /* 🔥 TAMBIÉN LO BAJO EN MOBILE PARA QUE SEA CONSISTENTE */
+  }
+}
+
+
+/* ----------------------------------------------------
+   RESPONSIVE (PC GRANDE)
+---------------------------------------------------- */
+@media (min-width: 1200px) {
+  .section {
+    max-width: 650px;
+    margin: 0 auto;
+  }
+}
+
+/* ----------------------------------------------------
+   ANIMACIÓN REBOTE VISOR
+---------------------------------------------------- */
+@keyframes visorBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ----------------------------------------------------
+   IMAGEN VISOR FULLSCREEN
+---------------------------------------------------- */
+.visor-img {
+  max-width: 100%;
+  max-height: 90vh;
+
+  width: auto;
+  height: auto;
+
+  object-fit: contain;
+  display: block;
+
+  border-radius: 0;
+
+  animation: visorBounce 0.45s ease-out;
+}
+
+/* ----------------------------------------------------
+   PANTALLA DE CARGA — FULLSCREEN
+---------------------------------------------------- */
+.loader-container {
+  position: fixed;
+  inset: 0;
+  background: #D4EDFF;
+  z-index: 999999999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.loader-img {
+  width: 180px;
+  height: auto;
+  opacity: 0;
+  animation: popIn 0.9s ease forwards;
+}
+
+.loader-text {
+  margin-top: 18px;
+  font-size: 30px;
+  color: #8FA2C9;
+  font-family: "riffic";
+  opacity: 0;
+  animation: fadeInText 1.2s ease forwards;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeInText {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.img-base,
+.img-overlay {
+  width: 100%;
+  max-width: 100%;
+  display: block;
+
+  /* mata cualquier pixel de overflow de animación */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.img-stack {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  overflow: hidden; /* clave */
+}
+
+
+/* ----------------------------------------------------
+   GALERÍA – PREVIEW
+---------------------------------------------------- */
+
+
+.galeria-wrapper {
+  width: 100%;
+  margin-left: calc(-1 * var(--page-padding, 0px));
+  margin-right: calc(-1 * var(--page-padding, 0px));
+}
+
+:root {
+  --page-padding: 1px; /* o el valor real */
+}
+
+
+.galeria-preview-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ONDA pegada arriba y superpuesta */
+.onda-galeria {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* carrusel */
+.galeria-carousel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+
+  /* 🔥 elimina sub-pixel rounding */
+  transform: translateX(0);
+}
+
+/* imágenes */
+.galeria-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.galeria-slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* DOTS sobre la imagen */
+.galeria-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 6;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.7);
+  cursor: pointer;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.dot.active {
+  transform: scale(1.3);
+  background: #4A78B8;
+}
+
+
+/* ----------------------------------------------------
+   VISOR FULLSCREEN
+---------------------------------------------------- */
+
+.visor-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visor-content {
+  position: relative;
+
+  max-width: 90vw;
+  max-height: 90vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* botón cerrar */
+.visor-close {
+  position: absolute;
+  top: -48px;
+  right: 0;
+  font-size: 36px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* ----------------------------------------------------
+   FLECHAS VISOR
+---------------------------------------------------- */
+.visor-arrow {
+  position: absolute;
+  top: 50%;                     /* centradas verticalmente */
+  transform: translateY(-50%);
+
+  background: none;
+  border: none;
+  padding: 6px;                 /* más compacto */
+
+  font-size: 56px;
+  line-height: 1;
+  color: #fff;
+
+  cursor: pointer;
+  user-select: none;
+
+  z-index: 10;
+
+  transition: opacity 0.2s ease;
+}
+
+/* ----------------------------------------------------
+   DESKTOP (DEFAULT)
+---------------------------------------------------- */
+.visor-arrow.left {
+  left: -10px;      /* BIEN PEGADA al borde izquierdo */
+}
+
+.visor-arrow.right {
+  right: -10px;     /* BIEN PEGADA al borde derecho */
+}
+
+/* ----------------------------------------------------
+   📱 MOBILE
+---------------------------------------------------- */
+@media (max-width: 768px) {
+  .visor-arrow {
+    top: 50%;
+    transform: translateY(-50%);
+
+    font-size: 42px;
+    opacity: 0.7;
+  }
+
+  .visor-arrow:active {
+    opacity: 0.9;
+  }
+
+  .visor-arrow.left {
+    left: 2px;   /* ajustá este valor y SE MUEVE */
+  }
+
+  .visor-arrow.right {
+    right: 2px;  /* ajustá este valor y SE MUEVE */
+  }
+}
+
+
+@media (hover: hover) {
+  .visor-arrow:hover {
+    opacity: 0.7;
+  }
+}
+
